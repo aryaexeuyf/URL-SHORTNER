@@ -55,7 +55,7 @@ const CONFIG = {
   sid:      { enabled: true,  token: "TEMPEL_TOKEN_SID", domain: "s.id" },
   vgd:      { enabled: true },
   isgd:     { enabled: true },
-  rbgy:     { enabled: false, token: "TOKEN_REBRANDLY", domainId: "" },
+  rbgy:     { enabled: false, token: "TOKEN_REBRANDLY", domainId: "", workspaceId: "ID_WORKSPACE" },
   bitly:    { enabled: false, token: "TOKEN_BITLY", domain: "bit.ly", groupGuid: "" },
   tinyurl:  { enabled: false, token: "TOKEN_TINYURL", domain: "tinyurl.com" },
   cuttly:   { enabled: false, token: "TOKEN_CUTTLY" },
@@ -70,7 +70,7 @@ const CONFIG = {
 - `Short.io` harus menggunakan **Public key**, bukan Private key. Public key memang disediakan untuk pembuatan tautan dari aplikasi klien, tetapi orang lain yang melihat source situs dapat menggunakannya untuk membuat tautan pada domain yang diizinkan.
 - Bitly memerlukan domain bermerek untuk menerapkan back-half khusus. Tanpa domain tersebut, kosongkan nama khusus.
 - Alias Cutt.ly dan TinyURL dapat bergantung pada izin atau paket akun.
-- Rebrandly memerlukan domain yang aktif dan tersedia di workspace. Isi `domainId` bila akun mengharuskannya.
+- Rebrandly memerlukan `Workspace` ID pada header request. Isi `workspaceId` dari workspace akunmu. Domain yang aktif dan tersedia di workspace dapat dipilih memakai `domainId`; tanpa `domainId`, layanan memakai domain bawaan akun.
 - Dub.co menggunakan domain workspace yang terdaftar.
 
 ## Penting tentang keamanan
@@ -116,3 +116,8 @@ Sumber: [Brandwave — URL shortener platforms](https://gobrandwave.com/demand/g
 ## Lisensi
 
 Kode proyek ini disediakan untuk pembelajaran dan pengembangan pribadi. Nama, merek, serta layanan pihak ketiga tetap menjadi milik masing-masing pemiliknya. Penggunaan setiap penyedia mengikuti ketentuan layanan dan kuota dari penyedia terkait.
+
+
+### Catatan teknis Rebrandly
+
+Dokumentasi Rebrandly terbaru mensyaratkan header `Workspace` untuk pembuatan tautan. Karena itu, konfigurasi `rbgy` memiliki tiga kolom: `token`, `workspaceId`, dan `domainId` (opsional bila menggunakan domain default). Respons `shortUrl` dari layanan kadang berupa teks domain/path tanpa awalan protokol; aplikasi menambahkan `https://` sebelum ditampilkan.
