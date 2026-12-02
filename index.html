@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d18" />
+  <meta name="description" content="Al-in One Web URL Shortener — pendekkan tautan dengan cepat dan tampil lebih profesional." />
+  <title>Al-in One Web URL Shortener · aptech.dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b14;
+      --bg-soft: #0d1322;
+      --panel: rgba(17, 25, 42, .78);
+      --panel-strong: #111a2b;
+      --line: rgba(153, 178, 214, .15);
+      --line-hot: rgba(89, 230, 205, .35);
+      --text: #edf5ff;
+      --muted: #91a2bb;
+      --muted-2: #66758d;
+      --accent: #62ead0;
+      --accent-2: #83a8ff;
+      --danger: #ff7890;
+      --success: #7ce6ad;
+      --shadow: 0 28px 90px rgba(0,0,0,.38);
+      --radius: 26px;
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #edf2f8;
+      --bg-soft: #e6edf6;
+      --panel: rgba(255,255,255,.82);
+      --panel-strong: #fff;
+      --line: rgba(37, 57, 88, .13);
+      --line-hot: rgba(0, 143, 124, .28);
+      --text: #142238;
+      --muted: #5f7189;
+      --muted-2: #8492a5;
+      --accent: #008f7c;
+      --accent-2: #436fe0;
+      --danger: #d83d61;
+      --success: #178c55;
+      --shadow: 0 28px 90px rgba(35,54,82,.14);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+    body {
+      min-height: 100vh; margin: 0; overflow-x: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      transition: background .35s ease, color .35s ease;
+    }
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .ambient {
+      position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 14% 12%, rgba(59, 142, 169, .18), transparent 36%),
+        radial-gradient(ellipse at 85% 20%, rgba(83, 106, 202, .19), transparent 34%),
+        radial-gradient(ellipse at 54% 95%, rgba(30, 158, 137, .13), transparent 38%), var(--bg);
+    }
+    .ambient::before, .ambient::after {
+      content: ""; position: absolute; width: 44vw; height: 44vw; min-width: 300px; min-height: 300px;
+      border: 1px solid rgba(98,234,208,.09); border-radius: 50%; filter: blur(.2px);
+      animation: orbit 28s linear infinite;
+    }
+    .ambient::before { top: -18vw; right: -8vw; box-shadow: 0 0 90px rgba(98,234,208,.06), inset 0 0 90px rgba(98,234,208,.04); }
+    .ambient::after { bottom: -26vw; left: -10vw; width: 56vw; height: 56vw; animation-duration: 38s; animation-direction: reverse; border-color: rgba(131,168,255,.08); }
+    .grain { position: fixed; inset: 0; z-index: -1; opacity: .12; pointer-events:none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes pulse { 0%,100% { opacity:.55; transform:scale(.96); } 50% { opacity:1; transform:scale(1.04); } }
+    @keyframes enter { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes sweep { from { transform:translateX(-120%); } to { transform:translateX(120%); } }
+    .shell { width:min(1180px, calc(100% - 48px)); margin:0 auto; padding:30px 0 24px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:54px; }
+    .brand { display:flex; align-items:center; gap:12px; min-width:0; }
+    .brand-mark { width:42px; height:42px; display:grid; place-items:center; border:1px solid var(--line-hot); border-radius:14px; background:linear-gradient(145deg, rgba(98,234,208,.18), rgba(131,168,255,.1)); box-shadow:0 0 28px rgba(98,234,208,.08); color:var(--accent); }
+    .brand-mark svg { width:21px; height:21px; }
+    .brand-name { font-size:14px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; white-space:nowrap; }
+    .brand-sub { margin-top:2px; color:var(--muted-2); font:10px "DM Mono", monospace; letter-spacing:.15em; }
+    .top-actions { display:flex; align-items:center; gap:9px; }
+    .device-chip { display:flex; align-items:center; gap:7px; padding:9px 12px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font:10px "DM Mono",monospace; letter-spacing:.08em; }
+    .device-dot { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); }
+    .icon-btn { width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--line); border-radius:13px; background:var(--panel); color:var(--text); cursor:pointer; transition:.2s ease; }
+    .icon-btn:hover { border-color:var(--line-hot); color:var(--accent); transform:translateY(-2px); }
+    .icon-btn svg { width:17px; height:17px; }
+    .hero { display:grid; grid-template-columns:minmax(0, .92fr) minmax(420px, 1.08fr); gap:56px; align-items:center; }
+    .hero-copy { padding:8px 0 30px; animation:enter .65s ease both; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; margin-bottom:22px; color:var(--accent); font:11px "DM Mono",monospace; letter-spacing:.17em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:28px; height:1px; background:var(--accent); box-shadow:0 0 9px var(--accent); }
+    h1 { max-width:600px; margin:0; font-size:clamp(42px, 5.6vw, 76px); line-height:.99; letter-spacing:-.065em; font-weight:600; }
+    h1 .gradient { background:linear-gradient(100deg, var(--accent), #a4c6ff 75%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .intro { max-width:490px; margin:24px 0 28px; color:var(--muted); font-size:15px; line-height:1.8; }
+    .mini-points { display:flex; flex-wrap:wrap; gap:10px 18px; color:var(--muted-2); font:11px "DM Mono",monospace; }
+    .mini-points span { display:flex; align-items:center; gap:7px; }
+    .mini-points svg { width:13px; height:13px; color:var(--accent); }
+    .workspace { position:relative; padding:28px; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); box-shadow:var(--shadow); backdrop-filter:blur(22px); animation:enter .75s .08s ease both; }
+    .workspace::before { content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; background:linear-gradient(135deg,rgba(98,234,208,.34),transparent 35%,rgba(131,168,255,.18)); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+    .workspace-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:25px; }
+    .workspace-title { font-size:17px; font-weight:600; letter-spacing:-.025em; }
+    .workspace-caption { margin-top:5px; color:var(--muted-2); font:10px "DM Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
+    .live-pill { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid rgba(124,230,173,.2); border-radius:999px; color:var(--success); background:rgba(124,230,173,.06); font:9px "DM Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
+    .live-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--success); box-shadow:0 0 9px var(--success); animation:pulse 2s infinite; }
+    .field-label { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 9px; color:var(--muted); font-size:12px; font-weight:600; }
+    .field-label small { color:var(--muted-2); font:10px "DM Mono",monospace; font-weight:400; }
+    .input-wrap { position:relative; }
+    .input-icon { position:absolute; left:15px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:var(--muted-2); pointer-events:none; }
+    .field { width:100%; min-height:54px; padding:0 15px 0 44px; border:1px solid var(--line); border-radius:14px; outline:none; background:rgba(5,10,20,.28); color:var(--text); font-size:13px; transition:border-color .2s, box-shadow .2s, background .2s; }
+    [data-theme="light"] .field { background:rgba(255,255,255,.66); }
+    .field::placeholder { color:var(--muted-2); }
+    .field:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(98,234,208,.1); background:var(--panel-strong); }
+    .field.invalid { border-color:var(--danger); box-shadow:0 0 0 3px rgba(255,120,144,.08); }
+    .field-row { margin-bottom:19px; }
+    .alias-row { display:grid; grid-template-columns:1fr auto; gap:10px; }
+    .alias-row .field { padding-left:15px; }
+    .alias-suffix { align-self:stretch; display:flex; align-items:center; padding:0 13px; border:1px solid var(--line); border-radius:14px; background:rgba(98,234,208,.045); color:var(--accent); font:11px "DM Mono",monospace; white-space:nowrap; }
+    .helper { min-height:16px; margin:8px 2px 0; color:var(--muted-2); font-size:10px; line-height:1.5; }
+    .helper.error { color:var(--danger); }
+    .helper.ok { color:var(--success); }
+    .advanced-line { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:2px 0 18px; }
+    .switch-label { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:11px; cursor:pointer; }
+    .switch-label input { appearance:none; width:31px; height:18px; border:1px solid var(--line); border-radius:99px; background:var(--bg-soft); position:relative; cursor:pointer; transition:.2s; }
+    .switch-label input::after { content:""; position:absolute; top:3px; left:3px; width:10px; height:10px; border-radius:50%; background:var(--muted-2); transition:.2s; }
+    .switch-label input:checked { background:rgba(98,234,208,.2); border-color:var(--accent); }
+    .switch-label input:checked::after { left:16px; background:var(--accent); box-shadow:0 0 8px var(--accent); }
+    .text-button { padding:5px 0; border:0; background:none; color:var(--muted-2); font-size:10px; cursor:pointer; }
+    .text-button:hover { color:var(--accent); }
+    .primary-btn { position:relative; width:100%; min-height:56px; display:flex; justify-content:center; align-items:center; gap:11px; overflow:hidden; border:1px solid rgba(98,234,208,.55); border-radius:15px; background:linear-gradient(105deg,#52d9c1,#83b2ff); color:#07151a; font-size:13px; font-weight:700; letter-spacing:.015em; cursor:pointer; box-shadow:0 12px 30px rgba(65,204,184,.16); transition:transform .2s, box-shadow .2s, filter .2s; }
+    .primary-btn::after { content:""; position:absolute; top:0; bottom:0; left:0; width:35%; transform:translateX(-150%) skewX(-20deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent); }
+    .primary-btn:hover { transform:translateY(-2px); box-shadow:0 16px 35px rgba(65,204,184,.24); filter:saturate(1.08); }
+    .primary-btn:hover::after { animation:sweep .8s ease; }
+    .primary-btn:active { transform:scale(.985); }
+    .primary-btn:disabled { opacity:.65; cursor:wait; transform:none; }
+    .primary-btn svg { width:17px; height:17px; }
+    .fineprint { display:flex; align-items:center; justify-content:center; gap:7px; margin-top:13px; color:var(--muted-2); font-size:10px; }
+    .fineprint svg { width:12px; height:12px; }
+    .notice { display:none; margin-top:17px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--bg-soft); color:var(--muted); font-size:11px; line-height:1.55; }
+    .notice.show { display:block; animation:enter .25s ease both; }
+    .notice.error { border-color:rgba(255,120,144,.25); color:var(--danger); }
+    .notice.success { border-color:rgba(124,230,173,.25); color:var(--success); }
+    .result-card { display:none; margin-top:18px; padding:16px; border:1px solid rgba(124,230,173,.22); border-radius:16px; background:linear-gradient(135deg,rgba(124,230,173,.08),rgba(98,234,208,.025)); }
+    .result-card.show { display:block; animation:enter .3s ease both; }
+    .result-kicker { color:var(--success); font:9px "DM Mono",monospace; letter-spacing:.16em; text-transform:uppercase; }
+    .result-url { display:block; margin:9px 0 14px; color:var(--text); font-size:17px; font-weight:600; text-decoration:none; overflow-wrap:anywhere; }
+    .result-url:hover { color:var(--accent); }
+    .result-actions { display:flex; gap:8px; }
+    .small-btn { min-height:38px; display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:var(--panel-strong); color:var(--text); font-size:11px; cursor:pointer; transition:.2s; }
+    .small-btn:hover { border-color:var(--line-hot); color:var(--accent); transform:translateY(-1px); }
+    .small-btn svg { width:14px; height:14px; }
+    .history { margin-top:28px; padding-top:20px; border-top:1px solid var(--line); }
+    .history-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .history-title { color:var(--muted); font-size:11px; font-weight:600; }
+    .history-count { margin-left:5px; color:var(--muted-2); font:10px "DM Mono",monospace; }
+    .history-list { display:grid; gap:8px; max-height:190px; overflow-y:auto; padding-right:3px; }
+    .history-item { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; padding:11px 12px; border:1px solid var(--line); border-radius:12px; background:rgba(7,13,24,.18); }
+    .history-meta { min-width:0; }
+    .history-short { display:block; overflow:hidden; color:var(--text); font-size:11px; font-weight:600; text-overflow:ellipsis; white-space:nowrap; text-decoration:none; }
+    .history-long { display:block; max-width:260px; overflow:hidden; margin-top:4px; color:var(--muted-2); font:9px "DM Mono",monospace; text-overflow:ellipsis; white-space:nowrap; }
+    .history-copy { flex:0 0 auto; width:31px; height:31px; display:grid; place-items:center; border:1px solid var(--line); border-radius:9px; background:transparent; color:var(--muted); cursor:pointer; }
+    .history-copy:hover { color:var(--accent); border-color:var(--line-hot); }
+    .history-copy svg { width:13px; height:13px; }
+    .empty-history { padding:14px; border:1px dashed var(--line); border-radius:12px; color:var(--muted-2); text-align:center; font-size:10px; }
+    .below { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px; }
+    .feature { display:flex; align-items:flex-start; gap:12px; padding:16px; border:1px solid var(--line); border-radius:17px; background:rgba(17,25,42,.34); }
+    [data-theme="light"] .feature { background:rgba(255,255,255,.42); }
+    .feature-icon { flex:0 0 auto; width:32px; height:32px; display:grid; place-items:center; border:1px solid var(--line-hot); border-radius:10px; color:var(--accent); background:rgba(98,234,208,.06); }
+    .feature-icon svg { width:15px; height:15px; }
+    .feature strong { display:block; margin:1px 0 4px; font-size:11px; }
+    .feature p { margin:0; color:var(--muted-2); font-size:10px; line-height:1.5; }
+    footer { display:flex; justify-content:center; align-items:center; gap:8px; margin-top:33px; color:var(--muted-2); font:10px "DM Mono",monospace; letter-spacing:.13em; }
+    footer .wm { color:var(--accent); font-weight:500; }
+    .toast { position:fixed; left:50%; bottom:24px; z-index:10; max-width:calc(100% - 32px); padding:11px 16px; border:1px solid var(--line-hot); border-radius:12px; background:var(--panel-strong); color:var(--text); box-shadow:var(--shadow); font-size:11px; opacity:0; transform:translate(-50%,14px); pointer-events:none; transition:.25s; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    /* Perangkat desktop: dua kolom editorial; Android: layout mobile lebih ringkas dan sentuhan lebih besar. */
+    .is-android .shell { width:min(100% - 28px, 560px); padding-top:18px; }
+    .is-android .topbar { margin-bottom:28px; }
+    .is-android .hero { display:flex; flex-direction:column; gap:20px; align-items:stretch; }
+    .is-android .hero-copy { padding:0 5px; }
+    .is-android h1 { font-size:clamp(38px, 10vw, 54px); }
+    .is-android .intro { margin:15px 0 16px; font-size:13px; }
+    .is-android .workspace { padding:19px; border-radius:22px; }
+    .is-android .field { min-height:57px; font-size:14px; }
+    .is-android .primary-btn { min-height:59px; font-size:14px; }
+    .is-android .below { grid-template-columns:1fr; gap:8px; }
+    .is-android .feature { padding:12px 14px; }
+    .is-android footer { margin-top:26px; padding-bottom:calc(10px + env(safe-area-inset-bottom)); }
+    @media (max-width: 850px) {
+      .shell { width:min(100% - 32px, 620px); }
+      .topbar { margin-bottom:30px; }
+      .hero { display:flex; flex-direction:column; gap:22px; align-items:stretch; }
+      .hero-copy { padding:0 4px; }
+      h1 { font-size:clamp(42px, 9vw, 63px); }
+      .intro { margin:16px 0 18px; }
+      .workspace { padding:22px; }
+      .below { grid-template-columns:1fr; gap:8px; }
+      .feature { padding:13px 15px; }
+    }
+    @media (max-width: 430px) {
+      .shell { width:calc(100% - 24px); padding-top:13px; }
+      .brand-mark { width:37px; height:37px; border-radius:12px; }
+      .brand-name { font-size:11px; letter-spacing:.11em; }
+      .brand-sub { font-size:9px; }
+      .device-chip { display:none; }
+      .topbar { margin-bottom:25px; }
+      .workspace { padding:17px; }
+      .workspace-title { font-size:15px; }
+      .live-pill { font-size:8px; }
+      .alias-row { grid-template-columns:1fr; }
+      .alias-suffix { min-height:34px; justify-content:center; }
+      .history-long { max-width:190px; }
+      .mini-points { gap:8px 12px; font-size:10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5 8.5 15a4 4 0 0 1-5.7-5.7l3-3a4 4 0 0 1 5.7 0"/><path d="m14 10.5 1.5-1.5a4 4 0 0 1 5.7 5.7l-3 3a4 4 0 0 1-5.7 0"/><path d="m8.5 15.5 7-7"/></svg></div>
+        <div><div class="brand-name">APTECH / LINK SYSTEM</div><div class="brand-sub">S.ID SHORT URL INTERFACE</div></div>
+      </div>
+      <div class="top-actions">
+        <div class="device-chip"><span class="device-dot"></span><span id="deviceLabel">DESKTOP INTERFACE</span></div>
+        <button class="icon-btn" id="soundToggle" type="button" aria-label="Aktifkan atau matikan suara tombol" title="Suara tombol"><svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Ganti tema" title="Ganti tema"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/></svg></button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">SMART LINK GENERATOR · S.ID API</div>
+        <h1>Make every<br><span class="gradient">link matter.</span></h1>
+        <p class="intro">Ayo gunakan URL shortener kanggo nggawe tautan luwih ringkes, gampang dibagikan, lan katon luwih profesional. Tempel link dawa, atur alias sak karepmu, terus cek hasilé.</p>
+        <div class="mini-points">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Auto-fix URL</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Custom alias</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Riwayat lokal</span>
+        </div>
+      </div>
+
+      <section class="workspace" aria-labelledby="formTitle">
+        <div class="workspace-head">
+          <div><div class="workspace-title" id="formTitle">Create a short link</div><div class="workspace-caption">Sederhana. Cepat. Siap dibagikan.</div></div>
+          <span class="live-pill">READY</span>
+        </div>
+        <form id="shortenForm" novalidate>
+          <div class="field-row">
+            <label class="field-label" for="urlInput">URL tujuan <small>WAJIB</small></label>
+            <div class="input-wrap"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><input class="field" id="urlInput" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="tempel-link-panjang.com/halaman" aria-describedby="urlHelp" required /></div>
+            <div class="helper" id="urlHelp">Otomatis nambah https:// yen protokol durung ditulis.</div>
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="aliasInput">Custom alias <small>OPSIONAL</small></label>
+            <div class="alias-row"><input class="field" id="aliasInput" name="alias" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="contoh: promo-aptech" aria-describedby="aliasHelp" /><span class="alias-suffix">s.id / ALIAS</span></div>
+            <div class="helper" id="aliasHelp">Gunakake huruf, angka, strip (-), utawa underscore (_). Kosongke kanggo alias otomatis.</div>
+          </div>
+          <div class="advanced-line">
+            <label class="switch-label"><input id="autoFixToggle" type="checkbox" checked /><span>Auto-correction URL aktif</span></label>
+            <button class="text-button" id="clearFormBtn" type="button">Bersihkan form</button>
+          </div>
+          <button class="primary-btn" id="shortenBtn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5 8.5 15a4 4 0 0 1-5.7-5.7l3-3a4 4 0 0 1 5.7 0"/><path d="m14 10.5 1.5-1.5a4 4 0 0 1 5.7 5.7l-3 3a4 4 0 0 1-5.7 0"/><path d="m8.5 15.5 7-7"/></svg><span id="buttonText">Pendekkan URL</span></button>
+          <div class="fineprint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Tempel API key ing konfigurasi file HTML (cathetan: key bakal katon ing browser).</div>
+        </form>
+        <div class="notice" id="notice" role="status" aria-live="polite"></div>
+        <div class="result-card" id="resultCard" aria-live="polite">
+          <div class="result-kicker">LINK BERHASIL DIBUAT</div>
+          <a class="result-url" id="resultUrl" href="#" target="_blank" rel="noopener noreferrer"></a>
+          <div class="result-actions">
+            <button class="small-btn" id="copyResultBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Salin link</button>
+            <button class="small-btn" id="shareResultBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 9.4 6.6 2.8"/></svg>Bagikan</button>
+          </div>
+        </div>
+        <div class="history">
+          <div class="history-head"><div class="history-title">Riwayat terbaru <span class="history-count" id="historyCount">0/10</span></div><button class="text-button" id="clearHistoryBtn" type="button">Hapus riwayat</button></div>
+          <div class="history-list" id="historyList"><div class="empty-history">Durung ana link. Hasil sing sukses bakal muncul nang kene.</div></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="below" aria-label="Fitur utama">
+      <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div><div><strong>URL otomatis dibenerke</strong><p>Spasi lan protokol sing salah ketik dibenerke sadurunge diproses.</p></div></article>
+      <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><div><strong>Alias sesuai karepmu</strong><p>Gawe slug sing gampang dieling-eling, utawa pilih otomatis.</p></div></article>
+      <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M5.5 15a7 7 0 0 0 12 2L20 14M18.5 9a7 7 0 0 0-12-2L4 10"/></svg></div><div><strong>Riwayat nang piranti iki</strong><p>Link sing wis digawe disimpen lokal, ora dikirim menyang server riwayat.</p></div></article>
+    </section>
+    <footer><span>BUILT WITH PRECISION</span><span>·</span><span class="wm">aptech.dev</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (selector) => document.querySelector(selector);
+      const form = $('#shortenForm');
+      const urlInput = $('#urlInput');
+      const aliasInput = $('#aliasInput');
+      const autoFixToggle = $('#autoFixToggle');
+      const shortenBtn = $('#shortenBtn');
+      const buttonText = $('#buttonText');
+      const notice = $('#notice');
+      const resultCard = $('#resultCard');
+      const resultUrl = $('#resultUrl');
+      const historyList = $('#historyList');
+      const historyCount = $('#historyCount');
+      const toast = $('#toast');
+      const HISTORY_KEY = 'aptech.sid.history.v1';
+      const MAX_HISTORY = 10;
+
+      // TEMPEL API KEY S.ID-MU ING ANTARA TANDA PETIK ING NGISOR IKI.
+      // Cathetan: HTML statis iku publik; sapa wae bisa ndeleng key liwat DevTools.
+      const SID_API_KEY = 'TEMPEL_API_KEY_KAMU_DI_SINI';
+      const SID_API_URL = 'https://api.s.id/v2/links';
+
+      let currentShortUrl = '';
+      let soundEnabled = true;
+      let audioContext = null;
+      let toastTimer = null;
+
+      // Deteksi perangkat: class Android menehi layout mobile khusus, CSS breakpoint dadi fallback.
+      const isAndroid = /Android/i.test(navigator.userAgent || '');
+      const isTouch = navigator.maxTouchPoints > 0;
+      document.body.classList.toggle('is-android', isAndroid);
+      $('#deviceLabel').textContent = isAndroid ? 'ANDROID INTERFACE' : (isTouch ? 'TOUCH INTERFACE' : 'DESKTOP INTERFACE');
+
+      // Tema manut setelan piranti, nanging pilihan pangguna disimpen lokal.
+      const savedTheme = localStorage.getItem('aptech.sid.theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      setTheme(savedTheme || (prefersLight ? 'light' : 'dark'));
+      $('#themeToggle').addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(next); clickSound(560);
+      });
+      function setTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        localStorage.setItem('aptech.sid.theme', theme);
+        $('#themeIcon').innerHTML = theme === 'dark'
+          ? '<path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/>'
+          : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+      }
+
+      $('#soundToggle').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        $('#soundIcon').innerHTML = soundEnabled
+          ? '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'
+          : '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/>';
+        $('#soundToggle').setAttribute('aria-label', soundEnabled ? 'Matikan suara tombol' : 'Aktifkan suara tombol');
+        if (soundEnabled) clickSound(660);
+        showToast(soundEnabled ? 'Suara tombol aktif' : 'Suara tombol dimatikan');
+      });
+      function clickSound(freq = 480) {
+        if (!soundEnabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext ||= new Ctx();
+          if (audioContext.state === 'suspended') audioContext.resume();
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(freq, audioContext.currentTime);
+          gain.gain.setValueAtTime(.0001, audioContext.currentTime);
+          gain.gain.exponentialRampToValueAtTime(.045, audioContext.currentTime + .012);
+          gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + .12);
+          osc.connect(gain); gain.connect(audioContext.destination);
+          osc.start(); osc.stop(audioContext.currentTime + .13);
+        } catch (_) { /* Audio ora didukung browser, fitur utama tetep jalan. */ }
+      }
+
+      function showToast(message) {
+        toast.textContent = message; toast.classList.add('show');
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
+      }
+      function setNotice(message, kind = '') {
+        notice.textContent = message;
+        notice.className = 'notice show' + (kind ? ' ' + kind : '');
+      }
+      function clearNotice() { notice.textContent = ''; notice.className = 'notice'; }
+
+      // Koreksi ringan sing mung ora nebak-nebak domain utawa path pangguna.
+      function normalizeUrl(raw, autoFix) {
+        let value = String(raw || '').trim();
+        if (!value) throw new Error('Lebokno URL tujuan dhisik.');
+        if (autoFix) {
+          value = value.replace(/^(https?)\\:/i, '$1:'); // conto: https\://example.com
+          value = value.replace(/^(https?):\s*\\+\s*\/?\s*\\?\/?/i, '$1://');
+          value = value.replace(/^https?:\\+\/\//i, (m) => m.toLowerCase().startsWith('http:') ? 'http://' : 'https://');
+          value = value.replace(/^https?:\s*\/\s*\/\s*/i, (m) => m.toLowerCase().startsWith('http:') ? 'http://' : 'https://');
+          value = value.replace(/^\/\//, 'https://');
+          if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) value = 'https://' + value;
+        }
+        let parsed;
+        try { parsed = new URL(value); } catch (_) { throw new Error('Format URL durung valid. Priksa maneh alamaté.'); }
+        if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('Sing didukung mung URL http:// utawa https://.');
+        if (!parsed.hostname || !parsed.hostname.includes('.')) throw new Error('Alamat domain katon durung lengkap.');
+        return parsed.href;
+      }
+      function validateAlias(value) {
+        const alias = value.trim();
+        if (!alias) return '';
+        if (!/^[A-Za-z0-9_-]{3,40}$/.test(alias)) throw new Error('Alias kudu 3–40 karakter: huruf, angka, - utawa _.');
+        return alias;
+      }
+      function setLoading(loading) {
+        shortenBtn.disabled = loading;
+        buttonText.textContent = loading ? 'Lagi diproses…' : 'Pendekkan URL';
+        shortenBtn.querySelector('svg').style.opacity = loading ? '.45' : '1';
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault(); clickSound(510); clearNotice(); resultCard.classList.remove('show');
+        urlInput.classList.remove('invalid'); aliasInput.classList.remove('invalid');
+        let longUrl, alias;
+        try {
+          longUrl = normalizeUrl(urlInput.value, autoFixToggle.checked);
+          alias = validateAlias(aliasInput.value);
+        } catch (error) {
+          const isAliasError = /Alias/.test(error.message);
+          (isAliasError ? aliasInput : urlInput).classList.add('invalid');
+          setNotice(error.message, 'error'); return;
+        }
+        if (autoFixToggle.checked && longUrl !== urlInput.value.trim()) {
+          urlInput.value = longUrl;
+          $('#urlHelp').textContent = 'URL wis dikoreksi otomatis dadi ' + longUrl;
+          $('#urlHelp').className = 'helper ok';
+        }
+        setLoading(true);
+        setNotice('Nyambung menyang s.id…', '');
+        try {
+          if (!SID_API_KEY || SID_API_KEY === 'TEMPEL_API_KEY_KAMU_DI_SINI') {
+            throw new Error('API key durung ditempel. Bukak file index.html, goleki SID_API_KEY, banjur tempel key s.id-mu ing kono.');
+          }
+          const response = await fetch(SID_API_URL, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${SID_API_KEY}`,
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({ long_url: longUrl, ...(alias ? { custom_slug: alias } : {}) })
+          });
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            const message = payload.message || payload.error || payload.errors?.[0]?.message || mapApiError(response.status);
+            throw new Error(message);
+          }
+          const shortUrl = payload.data?.short_url || payload.short_url || payload.data?.data?.short_url;
+          if (!shortUrl || !/^https:\/\//i.test(shortUrl)) throw new Error('API ora ngirim short_url sing valid. Priksa response backend.');
+          currentShortUrl = shortUrl;
+          resultUrl.href = shortUrl; resultUrl.textContent = shortUrl;
+          resultCard.classList.add('show');
+          setNotice('Berhasil! Link cekakmu wis digawe.', 'success');
+          saveHistory({ longUrl, shortUrl, createdAt: Date.now() });
+          clickSound(740);
+        } catch (error) {
+          const message = error instanceof TypeError
+            ? 'Ora bisa nyambung menyang API s.id. Priksa internet utawa kemungkinan CORS saka browser.'
+            : (error.message || 'Ana masalah nalika nggawe short URL.');
+          setNotice(message, 'error');
+        } finally { setLoading(false); }
+      });
+      function mapApiError(status) {
+        if (status === 401) return 'API key ora valid, wis dicabut, utawa durung aktif.';
+        if (status === 403) return 'API key ora nduweni izin sing dibutuhake.';
+        if (status === 422) return 'URL utawa custom alias ditolak. Priksa format lan coba alias liyane.';
+        if (status === 429) return 'Limit API s.id lagi kena. Enteni sedhela banjur coba maneh.';
+        return 'Gagal komunikasi karo layanan s.id (HTTP ' + status + ').';
+      }
+
+      async function copyText(value) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+          else {
+            const temp = document.createElement('textarea'); temp.value = value;
+            temp.style.position = 'fixed'; temp.style.opacity = '0'; document.body.appendChild(temp);
+            temp.select(); const ok = document.execCommand('copy'); temp.remove();
+            if (!ok) throw new Error('copy gagal');
+          }
+          showToast('Link kasalin menyang clipboard'); clickSound(620);
+        } catch (_) { showToast('Ora bisa nyalin otomatis. Salin link kanthi manual.'); }
+      }
+      $('#copyResultBtn').addEventListener('click', () => currentShortUrl && copyText(currentShortUrl));
+      $('#shareResultBtn').addEventListener('click', async () => {
+        if (!currentShortUrl) return;
+        clickSound(580);
+        if (navigator.share) {
+          try { await navigator.share({ title: 'Short link saka aptech.dev', url: currentShortUrl }); }
+          catch (error) { if (error.name !== 'AbortError') showToast('Gagal mbukak menu bagikan.'); }
+        } else copyText(currentShortUrl);
+      });
+
+      function readHistory() {
+        try { const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); return Array.isArray(value) ? value.slice(0, MAX_HISTORY) : []; }
+        catch (_) { return []; }
+      }
+      function saveHistory(entry) {
+        const list = [entry, ...readHistory().filter(item => item.shortUrl !== entry.shortUrl)].slice(0, MAX_HISTORY);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); renderHistory();
+      }
+      function renderHistory() {
+        const items = readHistory(); historyCount.textContent = items.length + '/' + MAX_HISTORY;
+        historyList.replaceChildren();
+        if (!items.length) {
+          const empty = document.createElement('div'); empty.className = 'empty-history'; empty.textContent = 'Durung ana link. Hasil sing sukses bakal muncul nang kene.'; historyList.appendChild(empty); return;
+        }
+        for (const item of items) {
+          const row = document.createElement('div'); row.className = 'history-item';
+          const meta = document.createElement('div'); meta.className = 'history-meta';
+          const link = document.createElement('a'); link.className = 'history-short'; link.href = item.shortUrl; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = item.shortUrl;
+          const long = document.createElement('span'); long.className = 'history-long'; long.textContent = item.longUrl;
+          meta.append(link, long);
+          const copy = document.createElement('button'); copy.className = 'history-copy'; copy.type = 'button'; copy.setAttribute('aria-label', 'Salin ' + item.shortUrl); copy.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>';
+          copy.addEventListener('click', () => copyText(item.shortUrl));
+          row.append(meta, copy); historyList.appendChild(row);
+        }
+      }
+      $('#clearHistoryBtn').addEventListener('click', () => {
+        localStorage.removeItem(HISTORY_KEY); renderHistory(); showToast('Riwayat wis dihapus'); clickSound(420);
+      });
+      $('#clearFormBtn').addEventListener('click', () => {
+        form.reset(); urlInput.classList.remove('invalid'); aliasInput.classList.remove('invalid');
+        $('#urlHelp').textContent = 'Otomatis nambah https:// yen protokol durung ditulis.'; $('#urlHelp').className = 'helper';
+        resultCard.classList.remove('show'); clearNotice(); urlInput.focus(); clickSound(400);
+      });
+      aliasInput.addEventListener('input', () => aliasInput.value = aliasInput.value.replace(/[^A-Za-z0-9_-]/g, ''));
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
