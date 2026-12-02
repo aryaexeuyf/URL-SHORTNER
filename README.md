@@ -2,7 +2,7 @@
 ### Semua kebutuhan tautan singkat, dalam satu tempat.
 
 <p align="center">
-  <img src="assets/og-tautin.png" alt="Taut.in — Semua kebutuhan tautan singkat" width="100%">
+  <img src="assets/og-tautin.svg" alt="Taut.in — Semua kebutuhan tautan singkat" width="100%">
 </p>
 
 <p align="center">
@@ -93,9 +93,9 @@ Demo: https://aryaexeuyf.github.io/URL-SHORTNER/
 
 ## Ikon dan pratinjau berbagi
 
-- Ikon aplikasi: `assets/icon-192.png` dan `assets/icon-512.png`.
+- Ikon aplikasi: `assets/tautin-mark.svg` (SVG skalabel).
 - Ikon tab: `assets/tautin-mark.svg`.
-- Gambar Open Graph: `assets/og-tautin.png`.
+- Gambar Open Graph: `assets/og-tautin.svg`.
 - Metadata Open Graph dan Twitter Card sudah disiapkan untuk alamat demo GitHub Pages. Platform sosial dapat menyimpan cache pratinjau; perubahan gambar tidak selalu langsung tampil.
 
 ## Data popularitas
