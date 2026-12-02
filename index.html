@@ -148,7 +148,14 @@
         <article class="popcard"><div class="poprank">03 / MENENGAH</div><div class="popname">Rebrandly</div><div class="popvalue">3,0%</div></article>
         <article class="popcard"><div class="poprank">04 / MENENGAH</div><div class="popname">Cutt.ly</div><div class="popvalue">1,1%</div></article>
       </div>
-      <div class="popnote">Angka menunjukkan pangsa pencarian merek dalam kumpulan layanan yang dipantau, bukan jumlah pengguna, klik, atau popularitas khusus developer. Beberapa layanan lain belum memiliki data pembanding yang setara.</div>
+      <div class="sectionhead" style="margin-top:18px"><div><h2>Minat pencarian terendah yang terukur</h2><p>Subset layanan dengan data yang tersedia; bukan peringkat semua penyedia.</p></div></div>
+      <div class="popgrid">
+        <article class="popcard"><div class="poprank">RENDAH / 01</div><div class="popname">Short.io</div><div class="popvalue">0,59%</div></article>
+        <article class="popcard"><div class="poprank">RENDAH / 02</div><div class="popname">is.gd</div><div class="popvalue">0,18%</div></article>
+        <article class="popcard"><div class="poprank">RENDAH / 03</div><div class="popname">Dub.co</div><div class="popvalue">0,07%</div></article>
+        <article class="popcard"><div class="poprank">TIDAK TERSEDIA</div><div class="popname">Layanan lainnya</div><div class="popvalue">—</div></article>
+      </div>
+      <div class="popnote">Angka menunjukkan pangsa pencarian merek dalam kumpulan layanan yang dipantau, bukan jumlah pengguna, klik, atau popularitas khusus developer. Kartu terendah hanya menampilkan layanan yang memiliki data pembanding; data untuk s.id, v.gd, rb.gy secara terpisah, Cutt.ly pada kelompok terbawah, dan Spoo.me tidak tersedia dalam dataset yang sama.</div>
     </section>
 
     <section class="features">
@@ -269,6 +276,7 @@
       const c=CONFIG[id];if(!c||c.enabled===false)return false;
       if(["vgd","isgd","spoo"].includes(id))return true;
       if(id==="shortio")return !!(c.publicKey&&c.domain);
+      if(id==="rbgy")return !!(c.token&&c.workspaceId);
       return !!c.token;
     }
     function readinessLabel(id){
@@ -334,7 +342,7 @@
         endpoint="https://api.s.id/v2/links";headers.Authorization="Bearer "+c.token;
         body={long_url:url};if(alias)body.custom_slug=alias;
       }else if(id==="rbgy"){
-        endpoint="https://api.rebrandly.com/v1/links";headers.apikey=c.token;
+        endpoint="https://api.rebrandly.com/v1/links";headers.apikey=c.token;headers.Workspace=c.workspaceId;
         body={destination:url};if(alias)body.slashtag=alias;if(c.domainId)body.domainId=c.domainId;
       }else if(id==="bitly"){
         endpoint="https://api-ssl.bitly.com/v4/shorten";headers.Authorization="Bearer "+c.token;
@@ -363,6 +371,7 @@
       }
       const response=await fetch(endpoint,{method:"POST",headers:headers,body:JSON.stringify(body)});
       const data=await readResponse(response);
+      if(id==="rbgy"&&typeof data.shortUrl==="string"&&!/^https?:\\/\\//i.test(data.shortUrl))data.shortUrl="https://"+data.shortUrl;
       const link=extractUrl(data,[
         "data.short_url","short_url","data.shortUrl","shortUrl","shortURL","shortLink",
         "data.tiny_url","tiny_url","link","shorturl","result.short_url","data.link"
@@ -520,7 +529,7 @@
     }
     try{
       const installedFlag=localStorage.getItem("tautin.justInstalled");
-      if(isStandalone()&&installedFlag==="1"){localStorage.removeItem("tautin.justInstalled");setTimeout(showWelcome,700)}
+      if(isStandalone()&&installedFlag==="1"){localStorage.removeItem("tautin.justInstalled");localStorage.setItem("tautin.welcomeShown","1");setTimeout(showWelcome,700)}
       else if(isStandalone()&&localStorage.getItem("tautin.welcomeShown")!=="1"){localStorage.setItem("tautin.welcomeShown","1");setTimeout(()=>modal("Selamat datang kembali! ✨","Taut.in siap menemani kebutuhan tautan singkat Anda.","Lanjutkan","Tutup"),700)}
     }catch(_){}
 
