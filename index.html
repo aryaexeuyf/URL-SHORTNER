@@ -447,7 +447,7 @@
         }catch(err){
           failures.push({id:id,error:err});
           const classified=classifyError(err);
-          if(chosen!=="auto"||classified.kind==="alias"||classified.kind==="setup")break;
+          if(chosen!=="auto")break;
         }
       }
       if(!success){
@@ -501,7 +501,7 @@
     window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;if(!isStandalone())byId("installButton").classList.remove("hidden")});
     window.addEventListener("appinstalled",()=>{
       deferredInstall=null;hideInstall();
-      try{localStorage.setItem("tautin.justInstalled","1")}catch(_){}
+      try{localStorage.setItem("tautin.welcomeShown","1")}catch(_){}
       showWelcome();
     });
     async function installApp(){
@@ -528,9 +528,10 @@
       typeWelcome();
     }
     try{
-      const installedFlag=localStorage.getItem("tautin.justInstalled");
-      if(isStandalone()&&installedFlag==="1"){localStorage.removeItem("tautin.justInstalled");localStorage.setItem("tautin.welcomeShown","1");setTimeout(showWelcome,700)}
-      else if(isStandalone()&&localStorage.getItem("tautin.welcomeShown")!=="1"){localStorage.setItem("tautin.welcomeShown","1");setTimeout(()=>modal("Selamat datang kembali! ✨","Taut.in siap menemani kebutuhan tautan singkat Anda.","Lanjutkan","Tutup"),700)}
+      if(isStandalone()&&localStorage.getItem("tautin.welcomeShown")!=="1"){
+        localStorage.setItem("tautin.welcomeShown","1");
+        setTimeout(showWelcome,700);
+      }
     }catch(_){}
 
     function incrementSuccess(){
