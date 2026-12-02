@@ -15,17 +15,17 @@
   <meta property="og:title" content="Taut.in — Semua kebutuhan tautan singkat">
   <meta property="og:description" content="Satu ruang untuk berbagai layanan pemendek tautan. Cepat, praktis, dan rapi.">
   <meta property="og:url" content="https://aryaexeuyf.github.io/URL-SHORTNER/">
-  <meta property="og:image" content="https://aryaexeuyf.github.io/URL-SHORTNER/assets/og-tautin.png">
+  <meta property="og:image" content="https://aryaexeuyf.github.io/URL-SHORTNER/assets/og-tautin.svg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Taut.in — Semua kebutuhan tautan singkat">
   <meta name="twitter:description" content="Satu ruang untuk berbagai layanan pemendek tautan.">
-  <meta name="twitter:image" content="https://aryaexeuyf.github.io/URL-SHORTNER/assets/og-tautin.png">
+  <meta name="twitter:image" content="https://aryaexeuyf.github.io/URL-SHORTNER/assets/og-tautin.svg">
   <link rel="canonical" href="https://aryaexeuyf.github.io/URL-SHORTNER/">
   <link rel="icon" type="image/svg+xml" href="./assets/tautin-mark.svg">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
-  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="icon" type="image/png" sizes="any" href="./assets/tautin-mark.svg">
+  <link rel="apple-touch-icon" href="./assets/tautin-mark.svg">
   <link rel="manifest" href="./manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -371,7 +371,7 @@
       }
       const response=await fetch(endpoint,{method:"POST",headers:headers,body:JSON.stringify(body)});
       const data=await readResponse(response);
-      if(id==="rbgy"&&typeof data.shortUrl==="string"&&!/^https?:\\/\\//i.test(data.shortUrl))data.shortUrl="https://"+data.shortUrl;
+      if(id==="rbgy"&&typeof data.shortUrl==="string"&&!/^https?:\/\//i.test(data.shortUrl))data.shortUrl="https://"+data.shortUrl;
       const link=extractUrl(data,[
         "data.short_url","short_url","data.shortUrl","shortUrl","shortURL","shortLink",
         "data.tiny_url","tiny_url","link","shorturl","result.short_url","data.link"
