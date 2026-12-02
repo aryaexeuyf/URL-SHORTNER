@@ -1,13 +1,11 @@
-const CACHE_NAME = "tautin-shell-v1";
+const CACHE_NAME = "tautin-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./offline.html",
   "./manifest.json",
   "./assets/tautin-mark.svg",
-  "./assets/icon-192.png",
-  "./assets/icon-512.png",
-  "./assets/og-tautin.png"
+  "./assets/og-tautin.svg"
 ];
 
 self.addEventListener("install", (event) => {
