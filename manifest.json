@@ -12,8 +12,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#09111d",
-  "theme_color": "#0b1320",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "categories": [
     "utilities",
     "productivity"
