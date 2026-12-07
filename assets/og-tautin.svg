@@ -1,18 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08121f"/><stop offset="1" stop-color="#142a3a"/></linearGradient>
- <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70dfc3"/><stop offset="1" stop-color="#91baff"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#70dfc3" stop-opacity=".22"/><stop offset="1" stop-color="#70dfc3" stop-opacity="0"/></radialGradient>
- <filter id="blur"><feGaussianBlur stdDeviation="45"/></filter>
- </defs>
- <rect width="1200" height="630" fill="url(#bg)"/>
- <circle cx="940" cy="80" r="280" fill="url(#glow)" filter="url(#blur)"/>
- <circle cx="180" cy="610" r="270" fill="url(#glow)" filter="url(#blur)"/>
- <rect x="58" y="54" width="1084" height="522" rx="34" fill="none" stroke="#a6c2d0" stroke-opacity=".16"/>
- <g transform="translate(112 146) scale(1.45)"><rect x="3" y="3" width="122" height="122" rx="32" fill="#0d1a29" stroke="#527d80" stroke-opacity=".65" stroke-width="2"/><circle cx="63" cy="56" r="39" fill="#70dfc3" opacity=".16"/><path d="M64 15c-22 0-39 17-39 38 0 29 39 62 39 62s39-33 39-62c0-21-17-38-39-38Z" fill="url(#accent)" stroke="#c7fff1" stroke-width="2"/><circle cx="64" cy="53" r="17" fill="#0d1a29"/><g fill="none" stroke="#e3fff7" stroke-width="7" stroke-linecap="round"><path d="m56 53 5-5a8 8 0 0 1 11 11l-5 5"/><path d="m72 53-5 5a8 8 0 0 1-11-11l5-5"/></g></g>
- <text x="350" y="260" fill="#eef6f7" font-family="Arial,sans-serif" font-size="86" font-weight="800" letter-spacing="-5">Taut.in</text>
- <text x="355" y="326" fill="url(#accent)" font-family="Arial,sans-serif" font-size="28" font-weight="700">Semua kebutuhan tautan singkat, dalam satu tempat.</text>
- <text x="355" y="390" fill="#9badb7" font-family="Arial,sans-serif" font-size="21">Ringkas tautan. Bagikan dengan lebih percaya diri.</text>
- <path d="M355 438h170" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
- <text x="355" y="500" fill="#718895" font-family="Arial,sans-serif" font-size="17" letter-spacing="4">APTECH.DEV</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#09090b"/><stop offset="1" stop-color="#19191d"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2dfae"/><stop offset=".55" stop-color="#dcbc77"/><stop offset="1" stop-color="#a8823f"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#dcbc77" stop-opacity=".24"/><stop offset="1" stop-color="#dcbc77" stop-opacity="0"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="48"/></filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="930" cy="70" r="300" fill="url(#glow)" filter="url(#blur)"/>
+  <circle cx="150" cy="600" r="270" fill="url(#glow)" filter="url(#blur)"/>
+  <rect x="58" y="54" width="1084" height="522" rx="34" fill="none" stroke="#dcbc77" stroke-opacity=".18"/>
+  <g transform="translate(112 146) scale(1.45)">
+    <rect x="3" y="3" width="122" height="122" rx="32" fill="#0e0f12" stroke="#dcbc77" stroke-opacity=".5" stroke-width="2"/>
+    <g transform="translate(24 24) scale(4)" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 13a5 5 0 0 0 7.1 0l2-2A5 5 0 0 0 12 3.9l-1.1 1.1"/>
+      <path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1"/>
+    </g>
+  </g>
+  <text x="350" y="260" fill="#f4efe4" font-family="Manrope,Arial,sans-serif" font-size="86" font-weight="800" letter-spacing="-5">Taut.in</text>
+  <text x="355" y="326" fill="url(#gold)" font-family="Manrope,Arial,sans-serif" font-size="28" font-weight="700">Semua kebutuhan tautan singkat, dalam satu tempat.</text>
+  <text x="355" y="390" fill="#aaa395" font-family="Manrope,Arial,sans-serif" font-size="21">Ringkas tautan. Bagikan dengan lebih percaya diri.</text>
+  <path d="M355 438h170" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+  <text x="355" y="500" fill="#7d7766" font-family="DM Mono,monospace" font-size="17" letter-spacing="4">APTECH.DEV</text>
 </svg>
