@@ -35,7 +35,7 @@ Taut.in adalah ruang pemendek tautan berbasis web yang menggabungkan sepuluh pen
 | v.gd | Tidak perlu token | 5–30 karakter, huruf/angka/underscore |
 | is.gd | Tidak perlu token | 5–30 karakter, huruf/angka/underscore |
 | rb.gy / Rebrandly | Token Rebrandly; ID domain bila diperlukan | Slashtag |
-| Bitly | Token dan opsional Group GUID | Domain bermerek diperlukan |
+| Bitly | Token; Group GUID disarankan; domain sesuai akun | Custom keyword mengikuti izin paket |
 | TinyURL | Token akun TinyURL | Alias, mengikuti izin paket |
 | Cutt.ly | Kunci akun Cutt.ly | Fitur alias mengikuti paket |
 | Short.io | **Public key** dan domain | Path |
@@ -44,42 +44,27 @@ Taut.in adalah ruang pemendek tautan berbasis web yang menggabungkan sepuluh pen
 
 **Catatan:** rb.gy merupakan domain pendek yang berkaitan dengan Rebrandly; integrasi pengelolaan menggunakan layanan Rebrandly. Pemakaian domain tertentu bergantung pada domain yang tersedia dan terhubung ke akun Rebrandly.
 
-## Cara memasang kredensial
+## Konfigurasi layanan
 
-Buka `index.html`, cari bagian `const CONFIG`, lalu isi masing-masing nilai pada penyedia yang sesuai. Jangan menukar token antarlayanan.
+Buka panel **Konfigurasi API** di area pembuat tautan, isi kredensial layanan yang dibutuhkan, lalu tekan **Simpan konfigurasi**. Pengaturan disimpan di penyimpanan lokal browser pada perangkat tersebut, tidak ditulis ke source repository.
 
-Contoh bentuk konfigurasi:
+- `s.id`: gunakan token Bearer dengan scope `links:write`.
+- `v.gd` dan `is.gd`: dapat digunakan tanpa token.
+- `rb.gy / Rebrandly`: isi API key dan Workspace ID; Domain ID bersifat opsional.
+- `Bitly`: isi token; Group GUID disarankan. Custom keyword menggunakan endpoint Bitly khusus dan tetap mengikuti izin akun.
+- `TinyURL`: token harus memiliki izin **Create TinyURL**; domain dapat disesuaikan bila akun memilikinya.
+- `Cutt.ly`: isi API key; custom alias mengikuti paket dan kuota akun.
+- `Short.io`: gunakan **Public API key** dan domain yang terhubung ke akun, bukan private key.
+- `Dub.co`: isi API token dan domain workspace.
+- `Spoo.me`: bisa digunakan secara anonim; API key opsional untuk batas pemakaian yang lebih tinggi.
 
-```js
-const CONFIG = {
-  sid:      { enabled: true,  token: "TEMPEL_TOKEN_SID", domain: "s.id" },
-  vgd:      { enabled: true },
-  isgd:     { enabled: true },
-  rbgy:     { enabled: false, token: "TOKEN_REBRANDLY", domainId: "", workspaceId: "ID_WORKSPACE" },
-  bitly:    { enabled: false, token: "TOKEN_BITLY", domain: "bit.ly", groupGuid: "" },
-  tinyurl:  { enabled: false, token: "TOKEN_TINYURL", domain: "tinyurl.com" },
-  cuttly:   { enabled: false, token: "TOKEN_CUTTLY" },
-  shortio:  { enabled: false, publicKey: "PUBLIC_KEY_SHORTIO", domain: "domain-milikmu.short.gy" },
-  dub:      { enabled: false, token: "TOKEN_DUB", domain: "dub.sh" },
-  spoo:     { enabled: true,  token: "" }
-};
-```
-
-- `v.gd` dan `is.gd` bisa dipakai tanpa token.
-- `Spoo.me` dapat dicoba tanpa token; pengaturan token bersifat opsional.
-- `Short.io` harus menggunakan **Public key**, bukan Private key. Public key memang disediakan untuk pembuatan tautan dari aplikasi klien, tetapi orang lain yang melihat source situs dapat menggunakannya untuk membuat tautan pada domain yang diizinkan.
-- Bitly memerlukan domain bermerek untuk menerapkan back-half khusus. Tanpa domain tersebut, kosongkan nama khusus.
-- Alias Cutt.ly dan TinyURL dapat bergantung pada izin atau paket akun.
-- Rebrandly memerlukan `Workspace` ID pada header request. Isi `workspaceId` dari workspace akunmu. Domain yang aktif dan tersedia di workspace dapat dipilih memakai `domainId`; tanpa `domainId`, layanan memakai domain bawaan akun.
-- Dub.co menggunakan domain workspace yang terdaftar.
+Beberapa penyedia membatasi request langsung dari browser melalui kebijakan CORS. Jika browser menolak request, hal tersebut tidak bisa diperbaiki hanya dengan JavaScript sisi klien; diperlukan backend atau serverless proxy.
 
 ## Penting tentang keamanan
 
-File HTML statis tidak dapat menyembunyikan kredensial yang dimasukkan ke dalam JavaScript. Siapa pun yang dapat membuka situs atau source file dapat membaca token yang ditempel di dalamnya. Jangan menaruh token privat di repositori publik, GitHub Pages, atau situs yang dapat diakses umum.
+Konfigurasi browser menghindari penyimpanan token di source repository, tetapi nilai yang dimasukkan ke browser tetap dapat dibaca melalui browser/perangkat tersebut dan digunakan pada request API. Jangan memakai private key pada website publik. Short.io menyediakan public key khusus untuk client-side; tetap batasi izin dan domainnya. Untuk token privat, arsitektur yang paling aman adalah backend/serverless proxy dengan kredensial di environment variables.
 
-Untuk penggunaan publik, simpan kredensial privat di backend/serverless proxy. Hanya kredensial yang secara resmi disediakan sebagai public/client-side key yang boleh dimasukkan ke sisi browser, dan tetap batasi izin serta domainnya. Konfigurasi pada repositori ini sengaja menggunakan nilai kosong sebagai placeholder.
-
-**Tindakan keamanan:** kredensial s.id yang pernah tertanam pada versi terdahulu sudah dihapus dari versi ini. Cabut/rotasi token lama dari dashboard s.id sebelum menggunakan proyek lebih lanjut. Menghapusnya dari file terbaru tidak menghapusnya dari riwayat commit Git sebelumnya.
+**Tindakan keamanan:** beberapa kredensial pernah tertanam pada source publik versi sebelumnya. Cabut dan buat ulang semua token/API key yang pernah dimasukkan ke source lama, bukan hanya menghapusnya dari file terbaru. Riwayat commit Git lama masih bisa memuat nilai sebelumnya sampai riwayat tersebut dibersihkan, jadi rotasi token tetap wajib.
 
 ## Menjalankan dan menerbitkan
 
