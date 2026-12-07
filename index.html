@@ -24,7 +24,6 @@
   <meta name="twitter:image" content="https://aryaexeuyf.github.io/URL-SHORTNER/assets/og-tautin.svg">
   <link rel="canonical" href="https://aryaexeuyf.github.io/URL-SHORTNER/">
   <link rel="icon" type="image/svg+xml" href="./assets/tautin-mark.svg">
-  <link rel="icon" type="image/png" sizes="any" href="./assets/tautin-mark.svg">
   <link rel="apple-touch-icon" href="./assets/tautin-mark.svg">
   <link rel="manifest" href="./manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -382,6 +381,26 @@
     @media(prefers-reduced-motion:reduce){
       *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
     }
+    /* ---------- Pengaturan API lokal ---------- */
+    .api-config{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--text)}
+    .api-config>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
+    .api-config>summary::-webkit-details-marker{display:none}
+    .api-config>summary span{display:flex;flex-direction:column;gap:3px}
+    .api-config>summary b{font-size:11px;font-weight:800;letter-spacing:.02em}
+    .api-config>summary small{color:var(--soft);font-size:10px}
+    .api-config>summary i{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--line);border-radius:8px;color:var(--gold);font:500 15px/1 var(--mono);font-style:normal}
+    .api-config[open]>summary i{transform:rotate(45deg)}
+    .api-config-content{padding-top:12px}
+    .api-config-note{margin:0 0 12px;color:var(--soft);font-size:10.5px;line-height:1.65}
+    .api-config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .api-config-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+    .api-config-field>span{color:var(--muted);font:500 9px/1.45 var(--mono);letter-spacing:.015em}
+    .api-config-field .field{width:100%;min-width:0;height:37px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--text);font:400 10.5px/1.2 var(--mono)}
+    .api-config-field .field:focus{border-color:var(--line2);outline:0;box-shadow:0 0 0 3px var(--glow)}
+    .api-config-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px}
+    .api-config-actions>span{flex:1 1 100%;color:var(--soft);font-size:10px;line-height:1.5}
+    @media(max-width:560px){.api-config-grid{grid-template-columns:1fr}.api-config-actions .smallbtn,.api-config-actions .ghost{flex:1}}
+
   </style>
 </head>
 <body>
@@ -468,6 +487,34 @@
           </div>
           <button class="submit" id="submitButton" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg><span id="submitText">Buat tautan singkat</span></button>
           <div class="fine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Nama khusus diperiksa sesuai aturan tiap layanan.</div>
+          <details class="api-config" id="apiConfig">
+            <summary><span><b>Konfigurasi API</b><small>Pengaturan layanan di perangkat ini</small></span><i aria-hidden="true">+</i></summary>
+            <div class="api-config-content">
+              <p class="api-config-note">Token disimpan di penyimpanan lokal browser, bukan di repositori. Gunakan hanya pada perangkat pribadi. Untuk keamanan lebih kuat, letakkan token privat di backend.</p>
+              <div class="api-config-grid">
+                <label class="api-config-field"><span>s.id · Bearer token</span><input class="field" id="cfgSidToken" type="password" autocomplete="off" spellcheck="false" placeholder="Token dengan scope links:write"></label>
+                <label class="api-config-field"><span>Rebrandly · API key</span><input class="field" id="cfgRbgyToken" type="password" autocomplete="off" spellcheck="false" placeholder="API key Rebrandly"></label>
+                <label class="api-config-field"><span>Rebrandly · Workspace ID</span><input class="field" id="cfgRbgyWorkspace" type="text" autocomplete="off" spellcheck="false" placeholder="Workspace ID"></label>
+                <label class="api-config-field"><span>Rebrandly · Domain ID (opsional)</span><input class="field" id="cfgRbgyDomain" type="text" autocomplete="off" spellcheck="false" placeholder="Domain ID"></label>
+                <label class="api-config-field"><span>Bitly · API token</span><input class="field" id="cfgBitlyToken" type="password" autocomplete="off" spellcheck="false" placeholder="Bearer token Bitly"></label>
+                <label class="api-config-field"><span>Bitly · Domain</span><input class="field" id="cfgBitlyDomain" type="text" autocomplete="off" spellcheck="false" placeholder="bit.ly"></label>
+                <label class="api-config-field"><span>Bitly · Group GUID (disarankan)</span><input class="field" id="cfgBitlyGroup" type="text" autocomplete="off" spellcheck="false" placeholder="Group GUID"></label>
+                <label class="api-config-field"><span>TinyURL · API token</span><input class="field" id="cfgTinyurlToken" type="password" autocomplete="off" spellcheck="false" placeholder="Token dengan izin Create TinyURL"></label>
+                <label class="api-config-field"><span>TinyURL · Domain</span><input class="field" id="cfgTinyurlDomain" type="text" autocomplete="off" spellcheck="false" placeholder="tinyurl.com"></label>
+                <label class="api-config-field"><span>Cutt.ly · API key</span><input class="field" id="cfgCuttlyToken" type="password" autocomplete="off" spellcheck="false" placeholder="API key Cutt.ly"></label>
+                <label class="api-config-field"><span>Short.io · Public API key</span><input class="field" id="cfgShortioKey" type="password" autocomplete="off" spellcheck="false" placeholder="Gunakan public key, bukan private key"></label>
+                <label class="api-config-field"><span>Short.io · Domain</span><input class="field" id="cfgShortioDomain" type="text" autocomplete="off" spellcheck="false" placeholder="domain-milikmu.short.gy"></label>
+                <label class="api-config-field"><span>Dub.co · API token</span><input class="field" id="cfgDubToken" type="password" autocomplete="off" spellcheck="false" placeholder="Bearer token Dub"></label>
+                <label class="api-config-field"><span>Dub.co · Domain</span><input class="field" id="cfgDubDomain" type="text" autocomplete="off" spellcheck="false" placeholder="dub.sh"></label>
+                <label class="api-config-field"><span>Spoo.me · API key (opsional)</span><input class="field" id="cfgSpooToken" type="password" autocomplete="off" spellcheck="false" placeholder="Kosongkan untuk akses anonim"></label>
+              </div>
+              <div class="api-config-actions">
+                <button class="smallbtn" id="saveApiConfig" type="button">Simpan konfigurasi</button>
+                <button class="ghost" id="clearApiConfig" type="button">Hapus konfigurasi</button>
+                <span id="apiConfigStatus" role="status" aria-live="polite">v.gd, is.gd, lan Spoo.me bisa dicoba tanpa token.</span>
+              </div>
+            </div>
+          </details>
         </form>
 
         <div class="message" id="message" role="status" aria-live="polite"></div>
@@ -505,25 +552,41 @@
     "use strict";
     const $ = (s) => document.querySelector(s);
     const byId = (s) => document.getElementById(s);
-    const CONFIG = {
-      // Tempel kredensial masing-masing layanan di bagian ini. Jangan gunakan satu token untuk semua layanan.
-      sid:      { enabled:true,  token:"sk_live_pu7B59G5dDzukApkxaIBkGvNKNFvTA0o", domain:"s.id" },
+    const CONFIG_STORAGE_KEY = "tautin.api-config.v1";
+    const CONFIG_DEFAULTS = {
+      sid:      { enabled:true, token:"", domain:"s.id" },
       vgd:      { enabled:true },
       isgd:     { enabled:true },
-      rbgy:     { enabled:false, token:"fab0af4d046f460b99e63248ee09cd61", domainId:"", workspaceId:"" },
-      bitly:    { enabled:false, token:"30d65b167b09833b30a134cdbe33dcfed50e4921", domain:"bit.ly", groupGuid:"" },
-      tinyurl:  { enabled:false, token:"VSEaMOnXXsZy0bKKVGuharYD7cqG9KIvetMxGM3lvf9Vn1mPFNFONt1n24T5", domain:"tinyurl.com" },
-      cuttly:   { enabled:false, token:"7c9a33a815cbeb50b025d0622b99c69f" },
-      shortio:  { enabled:false, publicKey:"sk_fyeCzRrkGYKinzjF", domain:"" },
-      dub:      { enabled:false, token:"dub_R5UqQgrPyZisNY4WxPqkLoOT", domain:"dub.sh" },
-      spoo:     { enabled:true,  token:"spoo_2UavIrAI4gSwHQU0n3wLoojCA71BQ6PKrIszWJw9JuY" }
+      rbgy:     { enabled:true, token:"", domainId:"", workspaceId:"" },
+      bitly:    { enabled:true, token:"", domain:"bit.ly", groupGuid:"" },
+      tinyurl:  { enabled:true, token:"", domain:"tinyurl.com" },
+      cuttly:   { enabled:true, token:"" },
+      shortio:  { enabled:true, publicKey:"", domain:"" },
+      dub:      { enabled:true, token:"", domain:"dub.sh" },
+      spoo:     { enabled:true, token:"" }
     };
+    function defaultConfig(){
+      const copy={};
+      Object.keys(CONFIG_DEFAULTS).forEach(id=>copy[id]={...CONFIG_DEFAULTS[id]});
+      return copy;
+    }
+    function loadConfig(){
+      const config=defaultConfig();
+      try{
+        const stored=JSON.parse(localStorage.getItem(CONFIG_STORAGE_KEY)||"{}");
+        Object.keys(config).forEach(id=>{
+          if(stored[id]&&typeof stored[id]==="object")config[id]={...config[id],...stored[id]};
+        });
+      }catch(_){}
+      return config;
+    }
+    let CONFIG=loadConfig();
     const PROVIDERS = {
       sid:{name:"s.id",mode:"token",alias:"1–40 karakter, huruf/angka/-/_",min:1,max:40,pattern:/^[A-Za-z0-9_-]+$/},
       vgd:{name:"v.gd",mode:"open",alias:"5–30 karakter, huruf/angka/_",min:5,max:30,pattern:/^[A-Za-z0-9_]+$/},
       isgd:{name:"is.gd",mode:"open",alias:"5–30 karakter, huruf/angka/_",min:5,max:30,pattern:/^[A-Za-z0-9_]+$/},
       rbgy:{name:"rb.gy · Rebrandly",mode:"token",alias:"1–40 karakter, huruf/angka/-/_",min:1,max:40,pattern:/^[A-Za-z0-9_-]+$/},
-      bitly:{name:"Bitly",mode:"token",alias:"Alias memerlukan domain bermerek milik akun",min:1,max:40,pattern:/^[A-Za-z0-9_-]+$/},
+      bitly:{name:"Bitly",mode:"token",alias:"Alias mengikuti izin paket dan pengaturan domain akun",min:1,max:40,pattern:/^[A-Za-z0-9_-]+$/},
       tinyurl:{name:"TinyURL",mode:"token",alias:"1–50 karakter, huruf/angka/-/_",min:1,max:50,pattern:/^[A-Za-z0-9_-]+$/},
       cuttly:{name:"Cutt.ly",mode:"token",alias:"Alias khusus mengikuti paket akun",min:1,max:40,pattern:/^[A-Za-z0-9_-]+$/},
       shortio:{name:"Short.io",mode:"public",alias:"1–64 karakter, huruf/angka/-/_",min:1,max:64,pattern:/^[A-Za-z0-9_-]+$/},
@@ -603,7 +666,6 @@
       if(v.length<rule.min||v.length>rule.max||!rule.pattern.test(v)){
         throw new Error("Nama khusus untuk "+rule.name+" harus mengikuti aturan: "+rule.alias+".");
       }
-      if(id==="bitly"&&CONFIG.bitly.domain==="bit.ly")throw new Error("Nama khusus Bitly memerlukan domain bermerek milik akun. Kosongkan nama khusus atau atur domain bermerek terlebih dahulu.");
       return v;
     }
     function ready(id){
@@ -639,6 +701,61 @@
     byId("providerSelect").addEventListener("change",()=>{updateProviderHint();byId("aliasInput").value="";tone(430)});
     updateProviderHint();
 
+    function fillApiConfigFields(){
+      const values={
+        cfgSidToken:CONFIG.sid.token,
+        cfgRbgyToken:CONFIG.rbgy.token,
+        cfgRbgyWorkspace:CONFIG.rbgy.workspaceId,
+        cfgRbgyDomain:CONFIG.rbgy.domainId,
+        cfgBitlyToken:CONFIG.bitly.token,
+        cfgBitlyDomain:CONFIG.bitly.domain,
+        cfgBitlyGroup:CONFIG.bitly.groupGuid,
+        cfgTinyurlToken:CONFIG.tinyurl.token,
+        cfgTinyurlDomain:CONFIG.tinyurl.domain,
+        cfgCuttlyToken:CONFIG.cuttly.token,
+        cfgShortioKey:CONFIG.shortio.publicKey,
+        cfgShortioDomain:CONFIG.shortio.domain,
+        cfgDubToken:CONFIG.dub.token,
+        cfgDubDomain:CONFIG.dub.domain,
+        cfgSpooToken:CONFIG.spoo.token
+      };
+      Object.keys(values).forEach(id=>{byId(id).value=values[id]||""});
+    }
+    function saveApiConfig(){
+      CONFIG={
+        sid:{enabled:true,token:byId("cfgSidToken").value.trim(),domain:"s.id"},
+        vgd:{enabled:true},
+        isgd:{enabled:true},
+        rbgy:{enabled:true,token:byId("cfgRbgyToken").value.trim(),workspaceId:byId("cfgRbgyWorkspace").value.trim(),domainId:byId("cfgRbgyDomain").value.trim()},
+        bitly:{enabled:true,token:byId("cfgBitlyToken").value.trim(),domain:byId("cfgBitlyDomain").value.trim()||"bit.ly",groupGuid:byId("cfgBitlyGroup").value.trim()},
+        tinyurl:{enabled:true,token:byId("cfgTinyurlToken").value.trim(),domain:byId("cfgTinyurlDomain").value.trim()||"tinyurl.com"},
+        cuttly:{enabled:true,token:byId("cfgCuttlyToken").value.trim()},
+        shortio:{enabled:true,publicKey:byId("cfgShortioKey").value.trim(),domain:byId("cfgShortioDomain").value.trim()},
+        dub:{enabled:true,token:byId("cfgDubToken").value.trim(),domain:byId("cfgDubDomain").value.trim()||"dub.sh"},
+        spoo:{enabled:true,token:byId("cfgSpooToken").value.trim()}
+      };
+      try{
+        localStorage.setItem(CONFIG_STORAGE_KEY,JSON.stringify(CONFIG));
+        byId("apiConfigStatus").textContent="Konfigurasi wis disimpen ing browser iki.";
+        updateProviderHint();
+        toast("Konfigurasi API disimpan");
+      }catch(_){
+        byId("apiConfigStatus").textContent="Browser ora ngidini penyimpanan lokal. Konfigurasi mung aktif nganti halaman ditutup.";
+        updateProviderHint();
+      }
+    }
+    function clearApiConfig(){
+      CONFIG=defaultConfig();
+      try{localStorage.removeItem(CONFIG_STORAGE_KEY)}catch(_){}
+      fillApiConfigFields();
+      updateProviderHint();
+      byId("apiConfigStatus").textContent="Token lan pengaturan API lokal wis dihapus.";
+      toast("Konfigurasi API dihapus");
+    }
+    fillApiConfigFields();
+    byId("saveApiConfig").addEventListener("click",saveApiConfig);
+    byId("clearApiConfig").addEventListener("click",clearApiConfig);
+
     function jsonp(id,url,alias){
       return new Promise((resolve,reject)=>{
         const cb="__tautin_"+id+"_"+Date.now()+"_"+Math.floor(Math.random()*10000);
@@ -655,13 +772,34 @@
       });
     }
     async function readResponse(response){
-      const text=await response.text();let data={};
-      try{data=JSON.parse(text)}catch(_){data={raw:text}}
+      const raw=await response.text();
+      let data={};
+      if(raw){
+        try{data=JSON.parse(raw)}catch(_){data={raw:raw}}
+      }
       if(!response.ok){
-        const msg=data.message||data.error||data.detail||data.errors?.[0]?.message||data.raw||"";
-        const e=new Error(String(msg||"Request ditolak"));e.status=response.status;e.payload=data;throw e;
+        const errors=Array.isArray(data.errors)?data.errors.map(x=>x&&String(x.message||x.detail||x.title||"")).filter(Boolean).join("; "):"";
+        const nestedError=data.error&&typeof data.error==="object"?data.error.message:"";
+        const msg=data.message||nestedError||data.error||data.detail||errors||data.raw||"";
+        const e=new Error(String(msg||("HTTP "+response.status)));e.status=response.status;e.payload=data;throw e;
       }
       return data;
+    }
+    async function fetchJson(id,endpoint,options){
+      const controller=typeof AbortController==="function"?new AbortController():null;
+      const timer=setTimeout(()=>{if(controller)controller.abort()},20000);
+      try{
+        const request={...options};
+        if(controller)request.signal=controller.signal;
+        const response=await fetch(endpoint,request);
+        return await readResponse(response);
+      }catch(err){
+        if(err&&err.name==="AbortError")throw Object.assign(new Error("Permintaan ke "+PROVIDERS[id].name+" melewati batas waktu."),{code:"REQUEST_TIMEOUT"});
+        if(err instanceof TypeError)throw Object.assign(new Error("Browser tidak dapat mengakses API. Periksa koneksi atau kebijakan CORS dari layanan."),{code:"NETWORK_CORS"});
+        throw err;
+      }finally{
+        clearTimeout(timer);
+      }
     }
     function extractUrl(data,keys){
       for(const key of keys){const parts=key.split(".");let value=data;for(const part of parts)value=value&&value[part];if(typeof value==="string"&&/^https?:\/\//i.test(value))return value}
@@ -669,73 +807,98 @@
     }
     async function providerCall(id,url,alias){
       const c=CONFIG[id];
-      if(!ready(id))throw new Error("Layanan ini belum disiapkan. Isi bagian konfigurasi khusus untuk "+PROVIDERS[id].name+".");
+      if(!ready(id))throw new Error("Layanan ini belum disiapkan. Lengkapi konfigurasi untuk "+PROVIDERS[id].name+".");
       if(id==="vgd"||id==="isgd")return await jsonp(id,url,alias);
+
+      const cleanDomain=(value,fallback)=>String(value||fallback||"").trim().replace(/^(https?:)?\/\//i,"").replace(/\/+$/,"");
       let endpoint="",headers={"Content-Type":"application/json","Accept":"application/json"},body={};
+
       if(id==="sid"){
-        endpoint="https://api.s.id/v2/links";headers.Authorization="Bearer "+c.token;
-        body={long_url:url};if(alias)body.custom_slug=alias;
+        endpoint="https://api.s.id/v2/links";
+        headers.Authorization="Bearer "+c.token;
+        body={long_url:url};
+        if(alias)body.custom_slug=alias;
       }else if(id==="rbgy"){
-        endpoint="https://api.rebrandly.com/v1/links";headers.apikey=c.token;headers.Workspace=c.workspaceId;
-        body={destination:url};if(alias)body.slashtag=alias;if(c.domainId)body.domainId=c.domainId;
+        endpoint="https://api.rebrandly.com/v1/links";
+        headers.apikey=c.token;
+        headers.Workspace=c.workspaceId;
+        body={destination:url};
+        if(alias)body.slashtag=alias;
+        if(c.domainId)body.domainId=c.domainId.trim();
       }else if(id==="bitly"){
-        endpoint="https://api-ssl.bitly.com/v4/shorten";headers.Authorization="Bearer "+c.token;
-        body={long_url:url,domain:c.domain||"bit.ly"};if(c.groupGuid)body.group_guid=c.groupGuid;
+        const domain=cleanDomain(c.domain,"bit.ly");
+        endpoint="https://api-ssl.bitly.com/v4/"+(alias?"bitlinks":"shorten");
+        headers.Authorization="Bearer "+c.token;
+        body={long_url:url,domain:domain};
+        if(c.groupGuid)body.group_guid=c.groupGuid.trim();
+        if(alias)body.keyword=alias;
       }else if(id==="tinyurl"){
-        endpoint="https://api.tinyurl.com/create";headers.Authorization="Bearer "+c.token;
-        body={url:url,domain:c.domain||"tinyurl.com"};if(alias)body.alias=alias;
+        endpoint="https://api.tinyurl.com/create";
+        headers.Authorization="Bearer "+c.token;
+        body={url:url,domain:cleanDomain(c.domain,"tinyurl.com")};
+        if(alias)body.alias=alias;
       }else if(id==="cuttly"){
-        const params=new URLSearchParams({key:c.token,short:url});if(alias)params.set("name",alias);
+        const params=new URLSearchParams({short:url});
+        if(alias)params.set("name",alias);
         endpoint="https://cutt.ly/api/api.php?"+params.toString();
-        const response=await fetch(endpoint,{method:"GET",headers:{"Accept":"application/json"}});
-        const data=await readResponse(response);
-        if(data.url&&Number(data.url.status)===3)throw Object.assign(new Error("Nama tautan sudah digunakan."),{code:"ALIAS_TAKEN",status:409});
-        if(data.url&&Number(data.url.status)!==1&&Number(data.url.status)!==7)throw Object.assign(new Error("Layanan menolak permintaan. Kode layanan "+data.url.status),{status:Number(data.url.status)});
+        const data=await fetchJson(id,endpoint,{method:"GET",headers:{"Accept":"application/json","X-API-Key":c.token}});
+        const serviceStatus=Number(data&&data.url&&data.url.status);
+        if(serviceStatus===3)throw Object.assign(new Error("Nama tautan sudah digunakan."),{code:"ALIAS_TAKEN",status:409});
+        if(serviceStatus===4)throw Object.assign(new Error("API key Cutt.ly tidak valid."),{code:"INVALID_API_KEY",status:401});
+        if(serviceStatus===8)throw Object.assign(new Error("Batas pembuatan tautan Cutt.ly pada paket akun sudah tercapai."),{code:"QUOTA_LIMIT",status:429});
+        if(serviceStatus===2)throw Object.assign(new Error("Cutt.ly menolak format URL tujuan."),{code:"INVALID_TARGET",status:400});
+        if(serviceStatus===6)throw Object.assign(new Error("Domain tujuan diblokir oleh Cutt.ly."),{code:"BLOCKED_DOMAIN",status:400});
+        if(serviceStatus!==1&&serviceStatus!==7)throw Object.assign(new Error("Cutt.ly mengembalikan status layanan "+(serviceStatus||"tidak dikenal")+"."),{status:400});
         const link=extractUrl(data,["url.shortLink","url.shortUrl","shortLink","shortUrl"]);
-        if(link)return link;throw new Error("Layanan tidak mengembalikan tautan.");
+        if(link)return link;
+        throw new Error("Cutt.ly tidak mengembalikan shortLink pada responsnya.");
       }else if(id==="shortio"){
-        endpoint="https://api.short.io/links/public";headers.authorization=c.publicKey;
-        body={domain:c.domain,originalURL:url,allowDuplicates:false};if(alias)body.path=alias;
+        endpoint="https://api.short.io/links/public";
+        headers.authorization=c.publicKey;
+        body={domain:cleanDomain(c.domain,""),originalURL:url,allowDuplicates:false};
+        if(alias)body.path=alias;
       }else if(id==="dub"){
-        endpoint="https://api.dub.co/links";headers.Authorization="Bearer "+c.token;
-        body={url:url,domain:c.domain||"dub.sh"};if(alias)body.key=alias;
+        endpoint="https://api.dub.co/links";
+        headers.Authorization="Bearer "+c.token;
+        body={url:url,domain:cleanDomain(c.domain,"dub.sh")};
+        if(alias)body.key=alias;
       }else if(id==="spoo"){
-        endpoint="https://spoo.me/api/v1/shorten";body={long_url:url};if(alias)body.alias=alias;
+        endpoint="https://spoo.me/api/v1/shorten";
+        body={long_url:url};
+        if(alias)body.alias=alias;
         if(c.token)headers.Authorization="Bearer "+c.token;
+      }else{
+        throw new Error("Penyedia tidak dikenali.");
       }
-      const response=await fetch(endpoint,{method:"POST",headers:headers,body:JSON.stringify(body)});
-      const data=await readResponse(response);
+
+      const data=await fetchJson(id,endpoint,{method:"POST",headers:headers,body:JSON.stringify(body)});
       if(id==="rbgy"&&typeof data.shortUrl==="string"&&!/^https?:\/\//i.test(data.shortUrl))data.shortUrl="https://"+data.shortUrl;
       const link=extractUrl(data,[
-        "data.short_url","short_url","data.shortUrl","shortUrl","shortURL","shortLink",
+        "data.short_url","data.shortUrl","data.shortURL","data.shortLink",
+        "short_url","shortUrl","shortURL","shortLink","short_link",
         "data.tiny_url","tiny_url","link","shorturl","result.short_url","data.link"
       ]);
-      if(!link)throw new Error("Layanan belum memberikan tautan yang dapat digunakan.");
-      if(id==="bitly"&&alias){
-        const domain=(c.domain||"bit.ly").replace(/^https?:\/\//,"").replace(/\/$/,"");
-        if(domain==="bit.ly")throw new Error("Bitly memerlukan domain bermerek untuk nama tautan khusus.");
-        const customRes=await fetch("https://api-ssl.bitly.com/v4/custom_bitlinks",{method:"POST",headers:headers,body:JSON.stringify({custom_bitlink:domain+"/"+alias,bitlink_id:data.id||data.link||link})});
-        const customData=await readResponse(customRes);
-        const custom=extractUrl(customData,["custom_bitlink","bitlink.link"]);
-        if(!custom)throw new Error("Tautan berhasil dibuat, tetapi nama khusus tidak dapat diterapkan.");
-        return custom.startsWith("http")?custom:"https://"+custom;
-      }
+      if(!link)throw new Error("Layanan tidak mengembalikan URL singkat yang valid.");
       return link;
     }
-
     function classifyError(err){
       const msg=String(err&&err.message||"");
       const status=Number(err&&err.status)||0;
-      if(err&&err.code==="ALIAS_TAKEN"||/name_not_available|already exists|already taken|slug.*taken|alias.*taken|provided alias is unavailable/i.test(msg)||status===409)
+      const code=String(err&&err.code||"");
+      if(code==="ALIAS_TAKEN"||/name_not_available|already exists|already taken|slug.*taken|alias.*taken|provided alias is unavailable/i.test(msg)||status===409)
         return {code:"ALIAS_TAKEN",kind:"alias",text:"Nama tautan ini sudah dipakai. Coba nama lain yang lebih unik."};
       if(/belum disiapkan|belum.*konfigurasi/i.test(msg))return {code:"SETUP_REQUIRED",kind:"setup",text:msg};
-      if(status===401||status===403||/invalid.*key|unauthorized|forbidden|token/i.test(msg))
-        return {code:"ACCESS_ISSUE",kind:"support",text:"Layanan ini sedang tidak dapat digunakan. Silakan hubungi pengelola."};
-      if(status===429)return {code:"RATE_LIMIT",kind:"support",text:"Layanan sedang membatasi permintaan. Silakan coba kembali nanti atau hubungi pengelola."};
-      if(err instanceof TypeError||/fetch|network|cors|koneksi/i.test(msg))
-        return {code:"CONNECTION_ISSUE",kind:"support",text:"Layanan ini sedang tidak dapat dijangkau. Silakan hubungi pengelola."};
-      if(status>=500)return {code:"SERVICE_ISSUE",kind:"support",text:"Layanan sedang mengalami gangguan. Silakan hubungi pengelola."};
-      return {code:status?"SERVICE_"+status:"REQUEST_ISSUE",kind:"support",text:"Layanan ini sedang tidak dapat digunakan. Silakan hubungi pengelola."};
+      if(code==="INVALID_API_KEY"||status===401||status===403||/invalid.*key|unauthorized|forbidden|token/i.test(msg))
+        return {code:"ACCESS_ISSUE",kind:"support",text:"Token atau izin API layanan tidak valid. Periksa konfigurasi dan hak akses token."};
+      if(code==="QUOTA_LIMIT"||status===429)
+        return {code:"RATE_LIMIT",kind:"support",text:"Kuota atau batas permintaan layanan sudah tercapai. Coba lagi setelah kuota tersedia."};
+      if(code==="REQUEST_TIMEOUT")
+        return {code:"REQUEST_TIMEOUT",kind:"support",text:"Layanan terlalu lama merespons. Coba kembali beberapa saat lagi."};
+      if(code==="NETWORK_CORS"||err instanceof TypeError||/fetch|network|cors|koneksi/i.test(msg))
+        return {code:"CONNECTION_ISSUE",kind:"support",text:"API tidak dapat dijangkau dari browser. Periksa jaringan; layanan juga mungkin membatasi akses melalui CORS."};
+      if(status>=500)return {code:"SERVICE_ISSUE",kind:"support",text:"Layanan sedang mengalami gangguan di sisi server."};
+      if(code==="INVALID_TARGET"||code==="BLOCKED_DOMAIN")return {code:code,kind:"request",text:msg};
+      return {code:status?"SERVICE_"+status:"REQUEST_ISSUE",kind:"support",text:msg||"Layanan tidak dapat memproses permintaan ini."};
     }
     function showSupport(provider,code){
       const msg="Assalamualaikum, Mas. Mohon bantu periksa layanan tautan singkat "+provider+" karena saat ini saya tidak dapat menggunakannya. Terima kasih.";
@@ -919,35 +1082,36 @@
        seperti semula. Jika ditemukan, ikon diganti otomatis di marquee, roller,
        dan diagram. Urutan atau folder bisa diubah di dua konstanta berikut.
        ---------------------------------------------------------------------- */
-    const BRAND_ICON_DIR="./assets/brands/";
-    const BRAND_ICON_FILES=[["spoo","gambar_1"],["sid","gambar_2"],["vgd","gambar_3"],["isgd","gambar_4"],["rbgy","gambar_5"],["bitly","gambar_6"],["tinyurl","gambar_7"],["cuttly","gambar_8"],["shortio","gambar_9"],["dub","gambar_10"]];
-    const BRAND_ICON_EXT=["png","jpg"];
+    const BRAND_ICON_DIR="./";
+    const BRAND_ICON_FILES=[["spoo","gambar_1.jpg"],["sid","gambar_2.png"],["vgd","gambar_3.png"],["isgd","gambar_4.png"],["rbgy","gambar_5.png"],["bitly","gambar_6.png"],["tinyurl","gambar_7.jpg"],["cuttly","gambar_8.jpg"],["shortio","gambar_9.jpg"],["dub","gambar_10.png"]];
     const brandIcons={};
     function paintIcon(el,url){el.style.backgroundImage='url("'+url+'")';el.classList.add("has-img")}
     function applyBrandIcon(key,img){
       let url=img.src;
-      try{   // kecilkan ke 96px persegi agar hemat memori; jika diblokir, pakai berkas asli
-        const c=document.createElement("canvas");c.width=c.height=96;
-        const s=Math.min(img.naturalWidth,img.naturalHeight);
-        c.getContext("2d").drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,96,96);
-        url=c.toDataURL("image/png");
+      try{
+        const canvas=document.createElement("canvas");canvas.width=canvas.height=96;
+        const side=Math.min(img.naturalWidth,img.naturalHeight);
+        const context=canvas.getContext("2d");
+        if(context){
+          context.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,96,96);
+          url=canvas.toDataURL("image/png");
+        }
       }catch(_){}
       brandIcons[key]=url;
       document.querySelectorAll('[data-b="'+key+'"]').forEach(el=>paintIcon(el,url));
     }
-    function probeIcon(key,base,k){
+    function probeIcon(key,file){
       return new Promise(resolve=>{
-        if(k>=BRAND_ICON_EXT.length)return resolve();
         const img=new Image();img.decoding="async";
         img.onload=()=>{if(img.naturalWidth>0)applyBrandIcon(key,img);resolve()};
-        img.onerror=()=>resolve(probeIcon(key,base,k+1));
-        img.src=BRAND_ICON_DIR+base+"."+BRAND_ICON_EXT[k];
+        img.onerror=()=>resolve();
+        img.src=BRAND_ICON_DIR+file;
       });
     }
     function loadBrandIcons(){
       const queue=BRAND_ICON_FILES.slice();
-      const worker=async()=>{while(queue.length){const [key,base]=queue.shift();await probeIcon(key,base,0)}};
-      worker();worker();worker();      // tiga unduhan paralel, tidak mengganggu render
+      const worker=async()=>{while(queue.length){const [key,file]=queue.shift();await probeIcon(key,file)}};
+      worker();worker();worker();
     }
     if("requestIdleCallback" in window)requestIdleCallback(loadBrandIcons,{timeout:2500});else setTimeout(loadBrandIcons,700);
 
